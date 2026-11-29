@@ -1225,7 +1225,7 @@ class Optimizer {
 			// Don't use `__return_true()`: Use something unique. See ::_override_image_downsize_in_rest_edit_context()
 			// Late execution to avoid conflict with other plugins as we really don't want to run in this situation.
 			add_filter(
-				'image_optimizer_pro_override_image_downsize',
+				'powered_cache_image_optimizer_override_image_downsize',
 				array(
 					$this,
 					'override_image_downsize_in_rest_edit_context',
@@ -1265,7 +1265,7 @@ class Optimizer {
 	 */
 	public function cleanup_rest_image_downsize( $response ) {
 		remove_filter(
-			'image_optimizer_pro_override_image_downsize',
+			'powered_cache_image_optimizer_override_image_downsize',
 			array(
 				$this,
 				'override_image_downsize_in_rest_edit_context',
