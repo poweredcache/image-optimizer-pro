@@ -259,7 +259,7 @@ class Dashboard {
 
 		?>
 		<div class="notice notice-warning">
-			<p><?php echo wp_kses_post( __( 'Image Optimizer is already actived on Powered Cache Premium. You can mange it under the settings: <code>Powered Cache > Media Optimization > Image Optimization</code>. You can safely deactivate the Image Optimizer PRO plugin.', 'image-optimizer-pro' ) ); ?></p>
+			<p><?php echo wp_kses_post( __( 'Image Optimizer is already activated on Powered Cache Premium. You can manage it under the settings: <code>Powered Cache > Media Optimization > Image Optimization</code>. You can safely deactivate the Image Optimizer PRO plugin.', 'image-optimizer-pro' ) ); ?></p>
 		</div>
 		<?php
 	}
