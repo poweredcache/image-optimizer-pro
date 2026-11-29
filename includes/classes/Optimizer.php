@@ -1566,6 +1566,10 @@ class Optimizer {
 
 		$host = wp_parse_url( $image_url, PHP_URL_HOST );
 
+		if ( empty( $host ) ) {
+			return $skip;
+		}
+
 		foreach ( $banned_host_patterns as $banned_host_pattern ) {
 			if ( 1 === preg_match( $banned_host_pattern, $host ) ) {
 				return true;
