@@ -1636,7 +1636,7 @@ class Optimizer {
 	 * @since 1.0
 	 */
 	public function maybe_modify_post_thumbnail_url( $thumbnail_url ) {
-		if ( false === stripos( $thumbnail_url, 'img.poweredcache.net' ) ) {
+		if ( $thumbnail_url && false === stripos( $thumbnail_url, 'img.poweredcache.net' ) ) {
 			$thumbnail_url = $this->image_optimizer_url( $thumbnail_url );
 		}
 
