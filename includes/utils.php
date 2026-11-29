@@ -167,7 +167,7 @@ function get_license_status_message() {
 			} else {
 				$message .= sprintf(
 				/* translators: %s: license key expiration time */
-					esc_html__( 'Your license key expires on %s.' ),
+					esc_html__( 'Your license key expires on %s.', 'image-optimizer-pro' ),
 					date_i18n( get_option( 'date_format' ), strtotime( $license_info['expires'], current_time( 'timestamp' ) ) ) // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
 				);
 			}
@@ -196,7 +196,7 @@ function get_license_status_message() {
 			case 'expired_license_key':
 				$message = sprintf(
 				/* translators: %s: license key expiration time */
-					__( 'Your license key expired on %s.' ),
+					__( 'Your license key expired on %s.', 'image-optimizer-pro' ),
 					date_i18n( get_option( 'date_format' ), strtotime( $license_info['expires'], current_time( 'timestamp' ) ) ) // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
 				);
 				break;
