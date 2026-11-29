@@ -4,7 +4,7 @@ Tags:              image optimizer, optimize images, webp, avif, image compressi
 Requires at least: 5.7
 Tested up to:      7.2
 Requires PHP:      7.2.5
-Stable tag:        1.1.3
+Stable tag:        1.2
 License:           GPLv2 or later
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 Donate link:       https://poweredcache.com/donate/
@@ -90,6 +90,20 @@ Yes, it’s compatible with PHP 8+
 1. Simple settings. Just activate your license, and you are good to go.
 
 == Changelog ==
+
+= 1.2  (2026-11-29) =
+- [Fixed] Media REST requests in the edit context could still receive optimized image URLs.
+- [Fixed] PHP warnings when the license API returns an incomplete response.
+- [Fixed] Missing spaces between sentences in the license status message.
+- [Fixed] License expiry messages could not be translated.
+- [Fixed] A missing post thumbnail URL was turned into an empty string.
+- [Fixed] PHP 8.1+ deprecation notices for image URLs without a host.
+- [Fixed] Typos in the Powered Cache Premium notice.
+- [Improved] Settings can only be saved by users who can manage options.
+- [Improved] The license notice is shown only to users who can manage the plugin settings.
+- [Improved] Plugin settings are removed on uninstall.
+- [Updated] Dependencies.
+- [Tested] Compatibility with WordPress 7.2
 
 = 1.1.3  (2026-08-19) =
 - Minor tweaks and improvements.
