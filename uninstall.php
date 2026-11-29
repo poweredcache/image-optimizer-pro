@@ -36,6 +36,10 @@ function image_optimizer_pro_uninstall_site() {
 	delete_option( \ImageOptimizerPro\Constants\LICENSE_KEY_OPTION );
 	delete_site_option( \ImageOptimizerPro\Constants\LICENSE_KEY_OPTION );
 
+	// remove settings
+	delete_option( \ImageOptimizerPro\Constants\SETTING_OPTION );
+	delete_site_option( \ImageOptimizerPro\Constants\SETTING_OPTION );
+
 	// delete license transient
 	delete_transient( \ImageOptimizerPro\Constants\LICENSE_INFO_TRANSIENT );
 	delete_site_transient( \ImageOptimizerPro\Constants\LICENSE_INFO_TRANSIENT );
