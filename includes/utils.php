@@ -163,9 +163,9 @@ function get_license_status_message() {
 
 		if ( isset( $license_info['expires'] ) ) {
 			if ( 'lifetime' === $license_info['expires'] ) {
-				$message .= esc_html__( 'Lifetime License.', 'image-optimizer-pro' );
+				$message .= ' ' . esc_html__( 'Lifetime License.', 'image-optimizer-pro' );
 			} else {
-				$message .= sprintf(
+				$message .= ' ' . sprintf(
 				/* translators: %s: license key expiration time */
 					esc_html__( 'Your license key expires on %s.', 'image-optimizer-pro' ),
 					date_i18n( get_option( 'date_format' ), strtotime( $license_info['expires'], current_time( 'timestamp' ) ) ) // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
@@ -174,7 +174,7 @@ function get_license_status_message() {
 		}
 
 		if ( $license_info['site_count'] && $license_info['license_limit'] ) {
-			$message .= sprintf(
+			$message .= ' ' . sprintf(
 			/* translators: %1$s: the number of active sites. %2$s: max sites */
 				esc_html__( 'You have %1$s / %2$s sites activated.', 'image-optimizer-pro' ),
 				absint( $license_info['site_count'] ),
