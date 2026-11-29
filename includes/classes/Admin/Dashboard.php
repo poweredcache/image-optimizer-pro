@@ -8,7 +8,6 @@
 namespace ImageOptimizerPro\Admin;
 
 use ImageOptimizerPro\Encryption;
-use function ImageOptimizerPro\Utils\get_license_info;
 use function ImageOptimizerPro\Utils\get_license_key;
 use function ImageOptimizerPro\Utils\get_license_status_message;
 use function ImageOptimizerPro\Utils\get_license_url;
@@ -118,9 +117,9 @@ class Dashboard {
 	 * @since 1.0
 	 */
 	public function render_dashboard() {
-		$license_key  = get_license_key();
-		$license_info = get_license_info();
-		$settings     = \ImageOptimizerPro\Utils\get_settings();
+		$license_key      = get_license_key();
+		$is_license_valid = is_license_active();
+		$settings         = \ImageOptimizerPro\Utils\get_settings();
 
 		if ( is_network_admin() ) {
 			settings_errors();
@@ -136,7 +135,7 @@ class Dashboard {
 						<th scope="row"><label for="license_key"><?php esc_html_e( 'License Key', 'image-optimizer-pro' ); ?></label></th>
 						<td>
 							<input type="text" size="40" id="license_key" name="license_key" value="<?php echo esc_attr( mask_string( $license_key, 3 ) ); ?>">
-							<?php if ( false !== $license_info && 'valid' === $license_info['license_status'] ) : ?>
+							<?php if ( $is_license_valid ) : ?>
 								<input type="submit" class="button-secondary" name="license_deactivate" value="<?php esc_attr_e( 'Deactivate License', 'image-optimizer-pro' ); ?>" />
 							<?php else : ?>
 								<input type="submit" class="button-secondary" name="license_activate" value="<?php esc_attr_e( 'Activate License', 'image-optimizer-pro' ); ?>" />
@@ -167,7 +166,7 @@ class Dashboard {
 				</table>
 				<p>
 					<?php submit_button( esc_html__( 'Save Changes', 'image-optimizer-pro' ), 'submit primary', 'submit', false ); ?>
-					<?php if ( ! is_multisite() && ! is_local_site() && false !== $license_info && 'valid' === $license_info['license_status'] ) : ?>
+					<?php if ( ! is_multisite() && ! is_local_site() && $is_license_valid ) : ?>
 						<a
 							href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=image_optimizer_pro_cache_purge' ), 'image_optimizer_pro_cache_purge' ) ); ?>"
 							class="button-secondary" id="clear_image_optimizer_pro_cache">

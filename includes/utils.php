@@ -158,7 +158,7 @@ function get_license_status_message() {
 	// API response for license check
 	$license_info = get_license_info();
 
-	if ( $license_info && 'valid' === $license_info['license_status'] ) {
+	if ( $license_info && isset( $license_info['license_status'] ) && 'valid' === $license_info['license_status'] ) {
 		$message = esc_html__( 'Your license is valid and activated.', 'image-optimizer-pro' );
 
 		if ( isset( $license_info['expires'] ) ) {
@@ -173,7 +173,7 @@ function get_license_status_message() {
 			}
 		}
 
-		if ( $license_info['site_count'] && $license_info['license_limit'] ) {
+		if ( ! empty( $license_info['site_count'] ) && ! empty( $license_info['license_limit'] ) ) {
 			$message .= ' ' . sprintf(
 			/* translators: %1$s: the number of active sites. %2$s: max sites */
 				esc_html__( 'You have %1$s / %2$s sites activated.', 'image-optimizer-pro' ),
@@ -216,7 +216,7 @@ function get_license_status_message() {
 		}
 	}
 
-	if ( ! $license_info || ( isset( $license_info['license_status'] ) && 'unknown' === $license_info['license_status'] ) ) {
+	if ( empty( $message ) || ! $license_info || ( isset( $license_info['license_status'] ) && 'unknown' === $license_info['license_status'] ) ) {
 		$message = esc_html__( 'Please enter a valid license key and activate it.', 'image-optimizer-pro' );
 	}
 
