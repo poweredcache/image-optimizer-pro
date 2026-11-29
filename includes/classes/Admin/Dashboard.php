@@ -270,6 +270,11 @@ class Dashboard {
 			return;
 		}
 
+		$capability = IMAGE_OPTIMIZER_PRO_IS_NETWORK ? 'manage_network_options' : 'manage_options';
+		if ( ! current_user_can( $capability ) ) {
+			return;
+		}
+
 		if ( ! isset( $_POST['image-optimizer-pro-settings'] ) || ! wp_verify_nonce( sanitize_key( $_POST['image-optimizer-pro-settings'] ), 'image-optimizer-pro-nonce' ) ) {
 			return;
 		}
