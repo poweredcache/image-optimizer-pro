@@ -214,6 +214,10 @@ class Dashboard {
 	 * @since 1.0
 	 */
 	public function maybe_add_license_notice() {
+		if ( ! $this->show_notice() ) {
+			return;
+		}
+
 		if ( is_license_active() ) {
 			return;
 		}
